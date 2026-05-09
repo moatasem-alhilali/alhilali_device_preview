@@ -1,18 +1,18 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
-import 'package:device_frame/device_frame.dart';
-import 'package:device_preview/src/state/state.dart';
-import 'package:device_preview/src/state/store.dart';
-import 'package:device_preview/src/storage/storage.dart';
-import 'package:device_preview/src/utilities/assert_inherited_media_query.dart';
-import 'package:device_preview/src/utilities/media_query_observer.dart';
-import 'package:device_preview/src/views/theme.dart';
-import 'package:device_preview/src/views/tool_panel/sections/accessibility.dart';
-import 'package:device_preview/src/views/tool_panel/sections/device.dart';
-import 'package:device_preview/src/views/tool_panel/sections/settings.dart';
-import 'package:device_preview/src/views/tool_panel/sections/system.dart';
-import 'package:device_preview/src/views/tool_panel/tool_panel.dart';
+import 'package:alhilali_device_frame/alhilali_device_frame.dart';
+import 'package:alhilali_device_preview/src/state/state.dart';
+import 'package:alhilali_device_preview/src/state/store.dart';
+import 'package:alhilali_device_preview/src/storage/storage.dart';
+import 'package:alhilali_device_preview/src/utilities/assert_inherited_media_query.dart';
+import 'package:alhilali_device_preview/src/utilities/media_query_observer.dart';
+import 'package:alhilali_device_preview/src/views/theme.dart';
+import 'package:alhilali_device_preview/src/views/tool_panel/sections/accessibility.dart';
+import 'package:alhilali_device_preview/src/views/tool_panel/sections/device.dart';
+import 'package:alhilali_device_preview/src/views/tool_panel/sections/settings.dart';
+import 'package:alhilali_device_preview/src/views/tool_panel/sections/system.dart';
+import 'package:alhilali_device_preview/src/views/tool_panel/tool_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -295,11 +295,21 @@ class DevicePreview extends StatefulWidget {
         .toList();
   }
 
-  /// Take a screenshot.
-  static Future<DeviceScreenshot> screenshot(BuildContext context) {
+  /// Take a PNG screenshot of the currently previewed device.
+  ///
+  /// The captured image contains only the [DeviceFrame] render tree, so the
+  /// preview workspace, toolbar, overlays, and background are excluded. Pixels
+  /// outside the device frame are transparent.
+  static Future<DeviceScreenshot> screenshot(
+    BuildContext context, {
+    double? pixelRatio,
+  }) {
     final state = context.findAncestorStateOfType<_DevicePreviewState>();
     final store = context.read<DevicePreviewStore>();
-    return state!.screenshot(store);
+    return state!.screenshot(
+      store,
+      pixelRatio: pixelRatio,
+    );
   }
 
   static MediaQueryData _mediaQuery(BuildContext context) {
@@ -373,13 +383,25 @@ class _DevicePreviewState extends State<DevicePreview> {
   Stream<DeviceScreenshot> get onScreenshot => _onScreenshot!.stream;
 
   /// Takes a screenshot with the current configuration.
-  Future<DeviceScreenshot> screenshot(DevicePreviewStore store) async {
+  Future<DeviceScreenshot> screenshot(
+    DevicePreviewStore store, {
+    double? pixelRatio,
+  }) async {
     final boundary =
         _repaintKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
     const format = ui.ImageByteFormat.png;
+    final effectivePixelRatio = pixelRatio ?? store.deviceInfo.pixelRatio;
+
+    if (effectivePixelRatio <= 0) {
+      throw ArgumentError.value(
+        effectivePixelRatio,
+        'pixelRatio',
+        'The screenshot pixel ratio must be greater than zero.',
+      );
+    }
 
     final image = await boundary.toImage(
-      pixelRatio: store.deviceInfo.pixelRatio,
+      pixelRatio: effectivePixelRatio,
     );
     final byteData = await image.toByteData(
       format: format,
@@ -389,6 +411,7 @@ class _DevicePreviewState extends State<DevicePreview> {
       device: store.deviceInfo,
       bytes: bytes,
       format: format,
+      pixelRatio: effectivePixelRatio,
     );
     _onScreenshot?.add(screenshot);
     return screenshot;

@@ -6,13 +6,13 @@ The [device_frame](https://pub.dev/packages/device_frame) package allows to incl
 
 ```yaml
 dependencies:
-  device_frame: <latest version>
+  alhilali_device_frame: <latest version>
 ```
 
 ## Usage
 
 ```dart
-import 'package:device_frame/device_frame.dart';
+import 'package:alhilali_device_frame/alhilali_device_frame.dart';
 
 DeviceFrame(
     device: IosDevices.iPhone11,

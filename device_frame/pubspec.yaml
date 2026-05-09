@@ -1,7 +1,15 @@
-name: device_frame
-description: Mockups for common devices.
+name: alhilali_device_frame
+description: Device frame mockups for Flutter previews, forked from device_frame.
 version: 1.4.0
-homepage: https://github.com/aloisdeniel/flutter_device_preview/device_frame
+homepage: https://mostasem.dev
+repository: https://github.com/moatasem-alhilali/alhilali_device_preview
+issue_tracker: https://github.com/moatasem-alhilali/alhilali_device_preview/issues
+topics:
+  - flutter
+  - device
+  - preview
+  - mockup
+  - screenshots
 
 environment:
   sdk: '>=3.4.0 <4.0.0'

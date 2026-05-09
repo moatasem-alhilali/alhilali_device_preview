@@ -1,4 +1,4 @@
-import 'package:device_frame/device_frame.dart';
+import 'package:alhilali_device_frame/alhilali_device_frame.dart';
 import 'package:flutter/material.dart';
 
 import 'button.dart';

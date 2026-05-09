@@ -1,3 +1,8 @@
+## 1.3.2
+
+* Published fork under `alhilali_device_preview`.
+* Added configurable screenshot pixel ratio metadata for transparent framed PNG exports.
+
 ## 1.3.1
 
 * Adds padding property to `DevicePreview` to allow custom padding around the device frame.

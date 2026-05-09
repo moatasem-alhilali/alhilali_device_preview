@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:device_preview/device_preview.dart';
+import 'package:alhilali_device_preview/alhilali_device_preview.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 

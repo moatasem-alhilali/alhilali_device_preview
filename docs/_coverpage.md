@@ -4,10 +4,10 @@
 Approximate how your Flutter app looks and performs on another device.
 
 <div class='cover-buttons'>
-    <a alt='View on pub' title='View on pub' href='https://pub.dev/packages/device_preview'>
+    <a alt='View on pub' title='View on pub' href='https://pub.dev/packages/alhilali_device_preview'>
         <img class='social-icon' src='./images/pub_logo.svg' />
     </a>
-    <a alt='View on GitHub' title='View on GitHub' href='https://github.com/aloisdeniel/flutter_device_preview'>
+    <a alt='View on GitHub' title='View on GitHub' href='https://github.com/moatasem-alhilali/alhilali_device_preview'>
         <img class='social-icon' src='./images/github_logo.svg' />
     </a>
 </div>

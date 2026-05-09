@@ -1,5 +1,6 @@
 ## 1.4.0
 
+* Published fork under `alhilali_device_frame`.
 * Updated min sdk version and upgraded dependencies.
 
 ## 1.3.0

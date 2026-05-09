@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 
-import 'package:device_frame/device_frame.dart';
+import 'package:alhilali_device_frame/alhilali_device_frame.dart';
 import 'package:devtools_device_preview/src/helpers/transforms.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -25,7 +25,7 @@ class PreviewWidgetsFlutterBinding extends BindingBase
         RendererBinding,
         WidgetsBinding {
   static PreviewWindow get previewWindow {
-    return previewBinding.window as PreviewWindow;
+    return previewBinding._previewWindow;
   }
 
   static PreviewWidgetsFlutterBinding get previewBinding {
@@ -33,7 +33,7 @@ class PreviewWidgetsFlutterBinding extends BindingBase
   }
 
   static PreviewRenderView get previewRenderView {
-    return previewBinding.renderView as PreviewRenderView;
+    return previewBinding._previewRenderView;
   }
 
   /// Returns an instance of the [WidgetsBinding], creating and
@@ -48,11 +48,18 @@ class PreviewWidgetsFlutterBinding extends BindingBase
   /// binding instance to a [TestWidgetsFlutterBinding], not a
   /// [WidgetsFlutterBinding].
   static WidgetsBinding ensureInitialized() {
-    if (WidgetsBinding.instance == null) PreviewWidgetsFlutterBinding();
-    return WidgetsBinding.instance!;
+    try {
+      return WidgetsBinding.instance;
+    } catch (_) {
+      return PreviewWidgetsFlutterBinding();
+    }
   }
 
-  ui.SingletonFlutterWindow? _previewWindow;
+  late final PreviewWindow _previewWindow = PreviewWindow(super.window);
+
+  late final PreviewRenderView _previewRenderView = PreviewRenderView(
+    view: _previewWindow,
+  );
 
   Orientation _orientation = Orientation.portrait;
   Orientation get orientation => _orientation;
@@ -110,17 +117,17 @@ class PreviewWidgetsFlutterBinding extends BindingBase
   }
 
   @override
-  ui.SingletonFlutterWindow get window =>
-      _previewWindow ??= PreviewWindow(super.window);
+  ui.SingletonFlutterWindow get window => _previewWindow;
 
   @override
-  void initRenderView() {
-    super.initRenderView();
-    renderView = PreviewRenderView(
-      configuration: createViewConfiguration(),
-      window: window,
+  Widget wrapWithDefaultView(Widget rootWidget) {
+    return View(
+      view: _previewWindow,
+      deprecatedDoNotUseWillBeRemovedWithoutNoticePipelineOwner: pipelineOwner,
+      deprecatedDoNotUseWillBeRemovedWithoutNoticeRenderView:
+          _previewRenderView,
+      child: rootWidget,
     );
-    renderView.prepareInitialFrame();
   }
 
   @override

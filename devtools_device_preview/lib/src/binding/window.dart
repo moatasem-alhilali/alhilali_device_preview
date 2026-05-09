@@ -4,11 +4,29 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 
 class PreviewWindow implements ui.SingletonFlutterWindow {
+  PreviewWindow(this.parent);
+
+  final ui.SingletonFlutterWindow parent;
+
+  @override
+  int get viewId => parent.viewId;
+
+  @override
+  ui.Display get display => parent.display;
+
+  @override
+  ui.GestureSettings get gestureSettings => parent.gestureSettings;
+
+  @override
+  ui.ViewConstraints get physicalConstraints {
+    final physicalSize = _previewPhysicalSize;
+    return physicalSize == null
+        ? parent.physicalConstraints
+        : ui.ViewConstraints.tight(physicalSize);
+  }
+
   @override
   List<ui.DisplayFeature> get displayFeatures => parent.displayFeatures;
-
-  PreviewWindow(this.parent);
-  final ui.SingletonFlutterWindow parent;
 
   @override
   VoidCallback? get onAccessibilityFeaturesChanged =>
@@ -79,13 +97,6 @@ class PreviewWindow implements ui.SingletonFlutterWindow {
   @override
   set onSemanticsEnabledChanged(ui.VoidCallback? value) =>
       parent.onSemanticsEnabledChanged = value;
-
-  @override
-  ui.SemanticsActionCallback? get onSemanticsAction => parent.onSemanticsAction;
-
-  @override
-  set onSemanticsAction(ui.SemanticsActionCallback? value) =>
-      parent.onSemanticsAction = value;
 
   @override
   ui.VoidCallback? get onTextScaleFactorChanged =>
@@ -169,17 +180,6 @@ class PreviewWindow implements ui.SingletonFlutterWindow {
     onMetricsChanged?.call();
   }
 
-  ui.Rect? _previewPhysicalGeometry;
-
-  @override
-  ui.Rect get physicalGeometry =>
-      _previewPhysicalGeometry ?? parent.physicalGeometry;
-
-  set physicalGeometry(ui.Rect? value) {
-    _previewPhysicalGeometry = value;
-    onMetricsChanged?.call();
-  }
-
   ui.Size? _previewPhysicalSize;
 
   @override
@@ -205,8 +205,8 @@ class PreviewWindow implements ui.SingletonFlutterWindow {
   ui.PlatformDispatcher get platformDispatcher => parent.platformDispatcher;
 
   @override
-  void render(ui.Scene scene) {
-    parent.render(scene);
+  void render(ui.Scene scene, {ui.Size? size}) {
+    parent.render(scene, size: size);
   }
 
   @override
@@ -246,9 +246,6 @@ class PreviewWindow implements ui.SingletonFlutterWindow {
       parent.updateSemantics(update);
 
   @override
-  ui.ViewConfiguration get viewConfiguration => parent.viewConfiguration;
-
-  @override
   ui.WindowPadding get viewInsets => parent.viewInsets;
 
   ui.WindowPadding? _previewViewPadding;
@@ -278,6 +275,14 @@ class PreviewWindow implements ui.SingletonFlutterWindow {
 
   @override
   String? get systemFontFamily => parent.systemFontFamily;
+
+  @override
+  bool get nativeSpellCheckServiceDefined =>
+      parent.nativeSpellCheckServiceDefined;
+
+  @override
+  bool get supportsShowingSystemContextMenu =>
+      parent.supportsShowingSystemContextMenu;
 }
 
 class PreviewWindowPadding implements ui.WindowPadding {
@@ -341,6 +346,7 @@ class PreviewAccessibilityFeatures implements AccessibilityFeatures {
     required this.invertColors,
     required this.reduceMotion,
     required this.onOffSwitchLabels,
+    required this.supportsAnnounce,
   });
 
   factory PreviewAccessibilityFeatures.merge(
@@ -352,6 +358,7 @@ class PreviewAccessibilityFeatures implements AccessibilityFeatures {
     bool? invertColors,
     bool? reduceMotion,
     bool? onOffSwitchLabels,
+    bool? supportsAnnounce,
   }) =>
       PreviewAccessibilityFeatures(
         accessibleNavigation:
@@ -362,6 +369,7 @@ class PreviewAccessibilityFeatures implements AccessibilityFeatures {
         invertColors: invertColors ?? other.invertColors,
         reduceMotion: reduceMotion ?? other.reduceMotion,
         onOffSwitchLabels: onOffSwitchLabels ?? other.onOffSwitchLabels,
+        supportsAnnounce: supportsAnnounce ?? other.supportsAnnounce,
       );
 
   @override
@@ -384,4 +392,7 @@ class PreviewAccessibilityFeatures implements AccessibilityFeatures {
 
   @override
   final bool onOffSwitchLabels;
+
+  @override
+  final bool supportsAnnounce;
 }

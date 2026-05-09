@@ -1,3 +1,10 @@
+## 1.0.0
+
+* Published fork under `alhilali_device_preview_screenshot`.
+* Added an export-focused transparent PNG action that captures the full framed device preview.
+* Added configurable screenshot pixel ratio for high-resolution exports.
+* Updated SDK constraints for current Flutter versions.
+
 ## 1.0.0-alpha.4
 
 * Updated `device_preview dependency`.

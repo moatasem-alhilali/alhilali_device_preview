@@ -2,4 +2,4 @@ library devtools_device_preview;
 
 export 'src/tools.dart';
 
-export 'package:device_frame/device_frame.dart';
+export 'package:alhilali_device_frame/alhilali_device_frame.dart';

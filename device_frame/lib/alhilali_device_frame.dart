@@ -1,4 +1,4 @@
-library device_frame;
+library alhilali_device_frame;
 
 export 'src/devices/devices.dart';
 export 'src/frame.dart';

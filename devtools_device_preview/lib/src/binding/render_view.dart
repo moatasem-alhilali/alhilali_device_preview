@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:ui' as ui;
 
-import 'package:device_frame/device_frame.dart';
+import 'package:alhilali_device_frame/alhilali_device_frame.dart';
 import 'package:devtools_device_preview/src/helpers/transforms.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -9,12 +9,12 @@ import 'package:flutter/rendering.dart';
 class PreviewRenderView extends RenderView {
   PreviewRenderView({
     RenderBox? child,
-    required ViewConfiguration configuration,
-    required ui.FlutterView window,
+    ViewConfiguration? configuration,
+    required ui.FlutterView view,
   }) : super(
           child: child,
           configuration: configuration,
-          window: window,
+          view: view,
         );
 
   DeviceInfo? _device;

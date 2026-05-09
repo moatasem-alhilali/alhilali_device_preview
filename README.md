@@ -1,18 +1,19 @@
 <p align="center">
-  <img src="https://github.com/aloisdeniel/flutter_device_preview/raw/master/logo.png" alt="Device Preview for Flutter" />
+  <img src="https://github.com/moatasem-alhilali/alhilali_device_preview/raw/master/logo.png" alt="Device Preview for Flutter" />
 </p>
 
 <h4 align="center">Approximate how your app looks and performs on another device.</h4>
 
 <p align="center">
-  <a href="https://pub.dartlang.org/packages/device_preview"><img src="https://img.shields.io/pub/v/device_preview.svg"></a>
-  <a href="https://www.buymeacoffee.com/aloisdeniel">
-    <img src="https://img.shields.io/badge/$-donate-ff69b4.svg?maxAge=2592000&amp;style=flat">
-  </a>
+  <strong>Flutter Device Preview Plus</strong> is a maintained fork of the original MIT-licensed Device Preview packages, with modern Flutter compatibility and transparent framed PNG screenshot export.
 </p>
 
 <p align="center">
-  <img src="https://github.com/aloisdeniel/flutter_device_preview/raw/master/device_preview.gif" alt="Device Preview for Flutter" />
+  <a href="https://pub.dev/packages/alhilali_device_preview"><img src="https://img.shields.io/pub/v/alhilali_device_preview.svg"></a>
+</p>
+
+<p align="center">
+  <img src="https://github.com/moatasem-alhilali/alhilali_device_preview/raw/master/device_preview.gif" alt="Device Preview for Flutter" />
 </p>
 
 ## Main features
@@ -22,7 +23,7 @@
 * Dynamic system configuration (*language, dark mode, text scaling factor, ...)*
 * Freeform device with adjustable resolution and safe areas
 * Keep the application state
-* Plugin system (*Screenshot, File explorer, ...*)
+* Plugin system (*transparent framed screenshots, file explorer, ...*)
 * Customizable plugins
 
 ## Quickstart
@@ -33,7 +34,7 @@ Since Device Preview is a simple Dart package, you have to declare it as any oth
 
 ```yaml
 dependencies:
-  device_preview: <latest version>
+  alhilali_device_preview: <latest version>
 ```
 
 ### Add DevicePreview
@@ -47,7 +48,7 @@ Wrap your app's root widget in a `DevicePreview` and make sure to :
 > Make sure to override the previous properties as described. If not defined, `MediaQuery` won't be simulated for the selected device.
 
 ```dart
-import 'package:device_preview/device_preview.dart';
+import 'package:alhilali_device_preview/alhilali_device_preview.dart';
 
 void main() => runApp(
   DevicePreview(
@@ -73,7 +74,7 @@ class MyApp extends StatelessWidget {
 
 ## Documentation
 
-<a href='https://aloisdeniel.github.io/flutter_device_preview/' target='_blank'>Open the website</a>
+<a href='https://moatasem-alhilali.github.io/alhilali_device_preview/' target='_blank'>Open the website</a>
 
 ## Demo
 

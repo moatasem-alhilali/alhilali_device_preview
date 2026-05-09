@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:device_frame/device_frame.dart';
+import 'package:alhilali_device_frame/alhilali_device_frame.dart';
 
 /// A screenshot from a preview.
 class DeviceScreenshot {
@@ -11,6 +11,7 @@ class DeviceScreenshot {
     required this.device,
     required this.bytes,
     required this.format,
+    this.pixelRatio = 1,
   });
 
   /// The device from which the screenshot was taken from.
@@ -21,4 +22,7 @@ class DeviceScreenshot {
 
   /// The format in which image bytes should be returned when using.
   final ui.ImageByteFormat format;
+
+  /// The pixel ratio used to render the screenshot.
+  final double pixelRatio;
 }

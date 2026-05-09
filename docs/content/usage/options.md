@@ -67,7 +67,7 @@ See the [plugins section](/content/plugins/screenshot) to learn more on how to a
 ##### Example
 
 ```dart
-import 'package:device_preview/plugins.dart';
+import 'package:alhilali_device_preview/plugins.dart';
 
 DevicePreview(
   builder: (context) => const MyApp(),
