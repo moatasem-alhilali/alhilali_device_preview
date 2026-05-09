@@ -184,6 +184,45 @@ For Android gallery/media storage, see the plugin README:
 
 [alhilali_device_preview_screenshot](https://pub.dev/packages/alhilali_device_preview_screenshot)
 
+### Android Permissions For Public Screenshot Saving
+
+If you want exported screenshots to appear in a user-accessible Android folder such as `Pictures/DevicePreviewExports`, use `media_store_plus` in your app and add the required permissions to `android/app/src/main/AndroidManifest.xml`.
+
+Add dependencies:
+
+```yaml
+dependencies:
+  alhilali_device_preview: ^1.3.4
+  alhilali_device_preview_screenshot: ^1.0.1
+  media_store_plus: ^0.1.3
+  path_provider: ^2.1.5
+```
+
+Add permissions:
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
+    <application
+        android:requestLegacyExternalStorage="true"
+        ...>
+    </application>
+</manifest>
+```
+
+Then pass a custom `ScreenshotProcessor` to `DevicePreviewScreenshot` that saves the PNG through `MediaStore.saveFile`. A complete implementation is available in the example project:
+
+```text
+examples/transparent_png_export_example
+```
+
 ## Use Custom Devices
 
 You can add your own device definitions:

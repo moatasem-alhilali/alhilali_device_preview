@@ -1,3 +1,7 @@
+## 1.3.4
+
+* Documented Android permissions required for public screenshot saving from the main package README.
+
 ## 1.3.3
 
 * Expanded README documentation with installation, complete setup, screenshot export, custom devices, and package guidance.
