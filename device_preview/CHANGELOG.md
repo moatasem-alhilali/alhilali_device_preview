@@ -1,3 +1,7 @@
+## 1.3.3
+
+* Expanded README documentation with installation, complete setup, screenshot export, custom devices, and package guidance.
+
 ## 1.3.2
 
 * Published fork under `alhilali_device_preview`.

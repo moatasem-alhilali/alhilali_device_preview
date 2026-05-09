@@ -1,162 +1,129 @@
 # alhilali_device_frame
 
-`alhilali_device_frame` is a maintained fork of the original MIT-licensed `device_frame` package.
+[![pub package](https://img.shields.io/pub/v/alhilali_device_frame.svg)](https://pub.dev/packages/alhilali_device_frame)
 
-<p>
-  <a href="https://pub.dev/packages/alhilali_device_frame"><img src="https://img.shields.io/pub/v/alhilali_device_frame.svg"></a>
-</p>
+Render Flutter widgets inside realistic phone, tablet, desktop, and laptop frames.
 
-<p>
-  <img src="https://github.com/moatasem-alhilali/alhilali_device_preview/raw/master/device_frame/example/example.gif" alt="Device Frame for Flutter" />
-</p>
+`alhilali_device_frame` is a maintained fork of the original MIT-licensed `device_frame` package. It is used by `alhilali_device_preview`, but you can also use it directly when you only need a framed widget.
 
+## Install
 
-Mockups for common devices.
-
-## Quickstart
-
-Wrap any widget in a `DeviceFrame` widget and give it a `device` (*multiple devices are available from the `Device` accessors*).
-
-```Dart
-DeviceFrame(
-    device: Devices.ios.iPhone11,
-    isFrameVisible: true,
-    orientation: Orientation.portrait,
-    screen: Container(
-        color: Colors.blue,
-        child: Text('Hello'),
-    ),
-)
+```yaml
+dependencies:
+  alhilali_device_frame: ^1.4.1
 ```
 
-## Usage
-
-### Displaying a virtual keyboard
-
-To display a generic simulated virtual keyboard, simply wrap any widget in a `VirtualKeyboard`.
+## Basic Usage
 
 ```dart
-DeviceFrame(
-    device: Devices.ios.iPhone11,
-    orientation: orientation,
-    screen: VirtualKeyboard(
-        isEnabled: true,
-        child: // ...
-    ),
-)
-```
+import 'package:alhilali_device_frame/alhilali_device_frame.dart';
+import 'package:flutter/material.dart';
 
-### Maintain device media query and theme in an encapsulated app
+class PhoneMockup extends StatelessWidget {
+  const PhoneMockup({super.key});
 
-To make sure that a `WidgetsApp` uses the simulated `MediaQuery` from the simulated devices, set its `useInheritedMediaQuery` property to `true`.
-
-```dart
-DeviceFrame(
-    device: Devices.ios.iPhone11,
-    orientation: orientation,
-    screen: Builder(
-        builder: (deviceContext) => MaterialApp(
-            useInheritedMediaQuery: true,
-            theme: Theme.of(context),
-        ),
-    ),
-),
-```
-
-### Creating a custom generic device
-
-Various generic devices are available as `DeviceInfo` factories to make it easy to create custom device instances.
-
-#### Phone
-
-```dart
-DeviceInfo.genericPhone(
-    platform: TargetPlatform.android,
-    name: 'Medium',
-    id: 'medium',
-    screenSize: const Size(412, 732),
-    safeAreas: const EdgeInsets.only(
-      left: 0.0,
-      top: 24.0,
-      right: 0.0,
-      bottom: 0.0,
-    ),
-    rotatedSafeAreas: const EdgeInsets.only(
-      left: 0.0,
-      top: 24.0,
-      right: 0.0,
-      bottom: 0.0,
-    ),
-)
-```
-
-#### Tablet
-
-```dart
-DeviceInfo.genericTablet(
-    platform: TargetPlatform.android,
-    name: 'Medium',
-    id: 'medium',
-    screenSize: const Size(1024, 1350),
-    safeAreas: const EdgeInsets.only(
-      left: 0.0,
-      top: 24.0,
-      right: 0.0,
-      bottom: 0.0,
-    ),
-    rotatedSafeAreas: const EdgeInsets.only(
-      left: 0.0,
-      top: 24.0,
-      right: 0.0,
-      bottom: 0.0,
-    ),
-)
-```
-
-#### Desktop monitor
-
-```dart
-DeviceInfo.genericDesktopMonitor(
-    platform: TargetPlatform.windows,
-    name: 'Wide',
-    id: 'wide',
-    screenSize: const Size(1920, 1080),
-    windowPosition: Rect.fromCenter(
-      center: const Offset(
-        1920 * 0.5,
-        1080 * 0.5,
+  @override
+  Widget build(BuildContext context) {
+    return DeviceFrame(
+      device: Devices.ios.iPhone15Pro,
+      orientation: Orientation.portrait,
+      isFrameVisible: true,
+      screen: const ColoredBox(
+        color: Colors.white,
+        child: Center(child: Text('Hello')),
       ),
-      width: 1620,
-      height: 780,
-    ),
-)
+    );
+  }
+}
 ```
 
-#### Latptop
+## Change Orientation
 
 ```dart
-DeviceInfo.genericLaptop(
-    platform: TargetPlatform.windows,
-    name: 'Laptop',
-    id: 'laptop',
-    screenSize: const Size(1920, 1080),
-    windowPosition: Rect.fromCenter(
-      center: const Offset(
-        1920 * 0.5,
-        1080 * 0.5,
-      ),
-      width: 1620,
-      height: 780,
-    ),
+DeviceFrame(
+  device: Devices.ios.iPhone15Pro,
+  orientation: Orientation.landscape,
+  screen: const MyScreen(),
 )
 ```
 
-## Available devices
+## Hide The Frame
 
-Screenshots for all available devices are [available in the `test/devices` directory](https://github.com/moatasem-alhilali/alhilali_device_preview/tree/master/device_frame/test/devices)
+```dart
+DeviceFrame(
+  device: Devices.android.samsungGalaxyS25,
+  isFrameVisible: false,
+  screen: const MyScreen(),
+)
+```
 
-## Contributing
+## Use A Virtual Keyboard
 
-### Edit device frames
+```dart
+DeviceFrame(
+  device: Devices.ios.iPhone15Pro,
+  orientation: Orientation.portrait,
+  screen: VirtualKeyboard(
+    isEnabled: true,
+    child: const MyScreen(),
+  ),
+)
+```
 
-All frames are designed in a [Figma file](https://www.figma.com/file/WIamxcVDlHvxcCjLvJnwmR/DevicePreview-Frames?node-id=0%3A1).
+## Create A Custom Device
+
+```dart
+final customPhone = DeviceInfo.genericPhone(
+  platform: TargetPlatform.android,
+  name: 'Custom Phone',
+  id: 'custom-phone',
+  screenSize: const Size(430, 932),
+  pixelRatio: 3,
+  safeAreas: const EdgeInsets.only(top: 44, bottom: 34),
+  rotatedSafeAreas: const EdgeInsets.symmetric(horizontal: 44),
+);
+```
+
+```dart
+DeviceFrame(
+  device: customPhone,
+  screen: const MyScreen(),
+)
+```
+
+## Available Device Groups
+
+Use the built-in device collections:
+
+```dart
+Devices.ios.all
+Devices.android.all
+Devices.macos.all
+Devices.windows.all
+Devices.linux.all
+```
+
+Or select individual devices:
+
+```dart
+Devices.ios.iPhone16ProMax
+Devices.ios.iPadPro13InchesM4
+Devices.android.googlePixel9ProXL
+Devices.android.samsungGalaxyS25
+Devices.macos.macBookPro
+```
+
+## When To Use This Package
+
+Use `alhilali_device_frame` directly when you need:
+
+- a device mockup inside your own UI
+- a framed widget in documentation
+- custom preview cards
+- screenshots generated by your own tooling
+
+Use [`alhilali_device_preview`](https://pub.dev/packages/alhilali_device_preview) when you need the complete preview workspace, toolbar, device picker, settings panel, and screenshot plugins.
+
+## License
+
+MIT. Original copyright notices are preserved.

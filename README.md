@@ -1,67 +1,60 @@
-<p align="center">
-  <img src="https://github.com/moatasem-alhilali/alhilali_device_preview/raw/master/logo.png" alt="Device Preview for Flutter" />
-</p>
+# alhilali_device_preview
 
-<h4 align="center">Approximate how your app looks and performs on another device.</h4>
+[![pub package](https://img.shields.io/pub/v/alhilali_device_preview.svg)](https://pub.dev/packages/alhilali_device_preview)
 
-<p align="center">
-  <strong>Flutter Device Preview Plus</strong> is a maintained fork of the original MIT-licensed Device Preview packages, with modern Flutter compatibility and transparent framed PNG screenshot export.
-</p>
+Preview your Flutter app inside realistic device frames, switch devices/orientation/system settings, and export clean marketing screenshots through the companion screenshot plugin.
 
-<p align="center">
-  <a href="https://pub.dev/packages/alhilali_device_preview"><img src="https://img.shields.io/pub/v/alhilali_device_preview.svg"></a>
-</p>
+`alhilali_device_preview` is a maintained fork of the original MIT-licensed `device_preview` package. This fork focuses on compatibility with recent Flutter releases and support for transparent framed PNG exports.
 
-<p align="center">
-  <img src="https://github.com/moatasem-alhilali/alhilali_device_preview/raw/master/device_preview.gif" alt="Device Preview for Flutter" />
-</p>
+## Features
 
-## Main features
+- Preview your app on phones, tablets, desktops, and custom devices.
+- Switch orientation, locale, theme, text scale, accessibility flags, and virtual keyboard state.
+- Keep app state while changing preview settings.
+- Use realistic device frames from `alhilali_device_frame`.
+- Extend the tool panel with plugins.
+- Export transparent framed screenshots with `alhilali_device_preview_screenshot`.
 
-* Preview any device from any device
-* Change the device orientation
-* Dynamic system configuration (*language, dark mode, text scaling factor, ...)*
-* Freeform device with adjustable resolution and safe areas
-* Keep the application state
-* Plugin system (*transparent framed screenshots, file explorer, ...*)
-* Customizable plugins
+## Install
 
-## Quickstart
-
-### Add dependency to your pubspec file
-
-Since Device Preview is a simple Dart package, you have to declare it as any other dependency in your `pubspec.yaml` file.
+Add the package to your app:
 
 ```yaml
 dependencies:
-  alhilali_device_preview: <latest version>
+  alhilali_device_preview: ^1.3.3
 ```
 
-### Add DevicePreview
-
-Wrap your app's root widget in a `DevicePreview` and make sure to :
-
-* Set your app's `useInheritedMediaQuery` to `true`.
-* Set your app's `builder` to `DevicePreview.appBuilder`.
-* Set your app's `locale` to `DevicePreview.locale(context)`.
-
-> Make sure to override the previous properties as described. If not defined, `MediaQuery` won't be simulated for the selected device.
+Then import it:
 
 ```dart
 import 'package:alhilali_device_preview/alhilali_device_preview.dart';
+```
 
-void main() => runApp(
-  DevicePreview(
-    enabled: !kReleaseMode,
-    builder: (context) => MyApp(), // Wrap your app
-  ),
-);
+## Basic Usage
+
+Wrap your app with `DevicePreview` in `main.dart`.
+
+```dart
+import 'package:alhilali_device_preview/alhilali_device_preview.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    DevicePreview(
+      enabled: !kReleaseMode,
+      builder: (context) => const MyApp(),
+    ),
+  );
+}
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      useInheritedMediaQuery: true,
+      debugShowCheckedModeBanner: false,
       locale: DevicePreview.locale(context),
       builder: DevicePreview.appBuilder,
       theme: ThemeData.light(),
@@ -72,16 +65,198 @@ class MyApp extends StatelessWidget {
 }
 ```
 
-## Documentation
+`DevicePreview.appBuilder` applies the simulated media query, theme, text scale, safe areas, and other preview values to your app.
 
-<a href='https://moatasem-alhilali.github.io/alhilali_device_preview/' target='_blank'>Open the website</a>
+## Add Screenshot Export
 
-## Demo
+Install the screenshot plugin:
 
-<a href='https://flutter-device-preview.firebaseapp.com/' target='_blank'>Open the demo</a>
+```yaml
+dependencies:
+  alhilali_device_preview: ^1.3.3
+  alhilali_device_preview_screenshot: ^1.0.1
+```
+
+Then add `DevicePreviewScreenshot` to the tool list:
+
+```dart
+import 'package:alhilali_device_preview/alhilali_device_preview.dart';
+import 'package:alhilali_device_preview_screenshot/alhilali_device_preview_screenshot.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    DevicePreview(
+      enabled: !kReleaseMode,
+      tools: const [
+        ...DevicePreview.defaultTools,
+        DevicePreviewScreenshot(pixelRatio: 4),
+      ],
+      builder: (context) => const MyApp(),
+    ),
+  );
+}
+```
+
+In the Device Preview toolbar, open the screenshot section and click **Export transparent PNG**.
+
+### How To Make The Screenshot Button Appear
+
+The screenshot export button does not appear by installing the package only. You must add the screenshot plugin to the `tools` list of `DevicePreview`.
+
+1. Install both packages:
+
+```yaml
+dependencies:
+  alhilali_device_preview: ^1.3.3
+  alhilali_device_preview_screenshot: ^1.0.1
+```
+
+2. Import both packages:
+
+```dart
+import 'package:alhilali_device_preview/alhilali_device_preview.dart';
+import 'package:alhilali_device_preview_screenshot/alhilali_device_preview_screenshot.dart';
+```
+
+3. Add `DevicePreviewScreenshot` after the default tools:
+
+```dart
+DevicePreview(
+  enabled: !kReleaseMode,
+  tools: const [
+    ...DevicePreview.defaultTools,
+    DevicePreviewScreenshot(pixelRatio: 4),
+  ],
+  builder: (context) => const MyApp(),
+)
+```
+
+4. Run the app in debug mode:
+
+```bash
+flutter run
+```
+
+5. Open the Device Preview side panel and look for the screenshot/export section. The action is named **Export transparent PNG**.
+
+If the button does not appear, check these points:
+
+- The app is running with `DevicePreview(enabled: true)`.
+- `DevicePreviewScreenshot` is included in `tools`.
+- You imported `alhilali_device_preview_screenshot`.
+- You are not running a release build with `enabled: !kReleaseMode`.
+
+The exported image includes:
+
+- the device frame
+- screen content
+- bezels
+- notches and dynamic islands
+- visible frame decorations
+
+The exported image excludes:
+
+- editor background
+- Device Preview workspace background
+- app canvas outside the device frame
+- toolbars and overlays outside the previewed device
+
+## Save Screenshots To Files
+
+By default, the screenshot plugin prints base64 PNG data. To save images to a directory, pass a screenshot processor:
+
+```dart
+import 'dart:io';
+
+import 'package:alhilali_device_preview_screenshot/alhilali_device_preview_screenshot.dart';
+
+final outputDirectory = Directory('screenshots')..createSync(recursive: true);
+
+DevicePreviewScreenshot(
+  pixelRatio: 4,
+  onScreenshot: screenshotAsFiles(outputDirectory),
+)
+```
+
+For Android gallery/media storage, see the plugin README:
+
+[alhilali_device_preview_screenshot](https://pub.dev/packages/alhilali_device_preview_screenshot)
+
+## Use Custom Devices
+
+You can add your own device definitions:
+
+```dart
+DevicePreview(
+  devices: [
+    ...Devices.ios.all,
+    DeviceInfo.genericPhone(
+      platform: TargetPlatform.android,
+      name: 'Marketing Phone',
+      id: 'marketing-phone',
+      screenSize: const Size(430, 932),
+      pixelRatio: 3,
+      safeAreas: const EdgeInsets.only(top: 44, bottom: 34),
+      rotatedSafeAreas: const EdgeInsets.symmetric(horizontal: 44),
+    ),
+  ],
+  builder: (context) => const MyApp(),
+)
+```
+
+## Recommended Development Setup
+
+Use Device Preview only in debug/profile builds:
+
+```dart
+DevicePreview(
+  enabled: !kReleaseMode,
+  builder: (context) => const MyApp(),
+)
+```
+
+You can also disable it with a compile-time flag:
+
+```dart
+DevicePreview(
+  enabled: const bool.fromEnvironment('DEVICE_PREVIEW', defaultValue: true),
+  builder: (context) => const MyApp(),
+)
+```
+
+Run with:
+
+```bash
+flutter run --dart-define=DEVICE_PREVIEW=false
+```
+
+## Example
+
+This repository includes a complete example for transparent PNG export:
+
+```text
+examples/transparent_png_export_example
+```
+
+It demonstrates:
+
+- `DevicePreview`
+- the screenshot plugin
+- high-resolution export
+- saving Android screenshots to a public Pictures folder using `media_store_plus`
+
+## Packages
+
+- [`alhilali_device_frame`](https://pub.dev/packages/alhilali_device_frame): device frame rendering.
+- [`alhilali_device_preview`](https://pub.dev/packages/alhilali_device_preview): preview UI and state management.
+- [`alhilali_device_preview_screenshot`](https://pub.dev/packages/alhilali_device_preview_screenshot): transparent PNG export plugin.
 
 ## Limitations
 
-Think of Device Preview as a first-order approximation of how your app looks and feels on a mobile device. With Device Mode you don't actually run your code on a mobile device. You simulate the mobile user experience from your laptop, desktop or tablet.
+Device Preview approximates how your app appears on another device. It does not replace testing on real devices, especially for platform APIs, performance, camera, sensors, permissions, native views, and store-specific screenshot requirements.
 
-> There are some aspects of mobile devices that Device Preview will never be able to simulate. When in doubt, your best bet is to actually run your app on a real device.
+## License
+
+MIT. Original copyright notices are preserved.

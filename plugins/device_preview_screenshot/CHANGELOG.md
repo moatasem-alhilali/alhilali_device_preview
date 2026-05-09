@@ -1,3 +1,7 @@
+## 1.0.1
+
+* Expanded README documentation with high-resolution export, file saving, Android MediaStore saving, batch export, and custom processors.
+
 ## 1.0.0
 
 * Published fork under `alhilali_device_preview_screenshot`.

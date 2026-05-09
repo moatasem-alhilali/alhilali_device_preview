@@ -1,3 +1,7 @@
+## 1.4.1
+
+* Expanded README documentation with installation, usage examples, custom devices, and package guidance.
+
 ## 1.4.0
 
 * Published fork under `alhilali_device_frame`.

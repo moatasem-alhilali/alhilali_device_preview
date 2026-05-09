@@ -1,6 +1,6 @@
 name: alhilali_device_frame
 description: Device frame mockups for Flutter previews, forked from device_frame.
-version: 1.4.0
+version: 1.4.1
 homepage: https://mostasem.dev
 repository: https://github.com/moatasem-alhilali/alhilali_device_preview
 issue_tracker: https://github.com/moatasem-alhilali/alhilali_device_preview/issues
